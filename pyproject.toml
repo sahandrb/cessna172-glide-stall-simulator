@@ -17,6 +17,8 @@ dependencies = [
     "scipy",
     "pygame-ce",
     "matplotlib",
+    "soundcard",
+    "imageio-ffmpeg",
 ]
 
 [project.optional-dependencies]

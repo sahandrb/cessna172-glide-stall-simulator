@@ -57,11 +57,14 @@ class FlightSession:
         self.propeller = Propeller()
         self.audio = FlightAudio(config)
         self.audio.play_engine()
+        self._was_stalled = False
         self.camera = Camera(config.window_width_px, config.window_height_px)
         self.clouds = CloudField()
         self.streaks = StreakField()
         self.debug = False
         self.slider_drag = False
+        self.paused = False
+        self._audio_held = False
         self.frame_dt = 1.0 / 60.0
         self.display_theta: float | None = None
         prepared = prepare_aircraft(config)
@@ -89,6 +92,15 @@ class FlightSession:
 
     def update(self, dt_s: float, events: list[pygame.event.Event], keys) -> None:
         dt_s = min(dt_s, 0.05)
+        if self.paused and not self._audio_held:
+            self.audio.hold()
+            self._audio_held = True
+        elif not self.paused and self._audio_held:
+            self.audio.release()
+            self._audio_held = False
+        if self.paused:
+            self.frame_dt = 0.0
+            return
         self.frame_dt = dt_s
         self._read_input(events, keys, dt_s)
         self.propeller.update(dt_s, self.phase, self.phase_time, self.config)
@@ -109,6 +121,7 @@ class FlightSession:
         del time_s, alpha
         if self.phase == "glide":
             self.audio.set_wind_volume(airspeed)
+        self._cue_stall()
         view_width_m = self.config.window_width_px / self.camera.pixels_per_meter
         self.streaks.update(self.distance(), self.altitude(), airspeed, gamma, dt_s, view_width_m)
 
@@ -119,6 +132,18 @@ class FlightSession:
         self.path_r = [0.0]
         self.path_h = [self.h0]
         self.audio.play_wind(self.run.airspeed)
+        if is_stalled(self.alpha, self.config):
+            self.audio.play_stall_beep()
+            self._was_stalled = True
+
+    def _cue_stall(self) -> None:
+        """Beep once each time alpha crosses above the stall angle."""
+        if self.phase not in {"normal", "failure", "glide"}:
+            return
+        stalled = is_stalled(self.alpha, self.config)
+        if stalled and not self._was_stalled:
+            self.audio.play_stall_beep()
+        self._was_stalled = stalled
 
     def _integrate(self, frame_dt: float) -> None:
         assert self.run is not None

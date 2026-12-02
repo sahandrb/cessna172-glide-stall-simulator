@@ -56,6 +56,11 @@ class FlightAudio:
         if self._beep is not None:
             self._beep.play(loops=0)
 
+    def play_stall_beep(self) -> None:
+        """One stall-warning pass. Leaves the wind loop running."""
+        if self._beep is not None:
+            self._beep.play(loops=0)
+
     def play_wind(self, airspeed_m_s: float) -> None:
         """Start the glide wind and keep repeating the eight-second clip."""
         if self._beep is not None:
@@ -71,6 +76,16 @@ class FlightAudio:
         self._wind_channel.set_volume(
             wind_volume(airspeed_m_s, self.config.wind_reference_m_s)
         )
+
+    def hold(self) -> None:
+        """Freeze engine, beep, and wind until release. The microphone is separate."""
+        if pygame.mixer.get_init() is not None:
+            pygame.mixer.pause()
+
+    def release(self) -> None:
+        """Continue the cues that hold() froze, from the same position."""
+        if pygame.mixer.get_init() is not None:
+            pygame.mixer.unpause()
 
     def stop(self) -> None:
         """Silence every cue. Safe when the mixer never started."""
