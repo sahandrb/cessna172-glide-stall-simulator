@@ -76,6 +76,10 @@ pytest
 
 ## References
 
+
+MA Amiri Atashgah, Dynamic Systems Modeling and Simulation, YouTube Course:
+https://youtube.com/playlist?list=PLC_15c6Jqkffk3kzR83NeFxckuQ8BlfPU&si=TSSnv2SU9efLekK_
+
 - Cessna 172S POH: https://calaero.edu/wp-content/uploads/2023/05/Cessna_172SP_NavIII_POH_opt.pdf
 - NTSB 172S stall comparison: https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Comparison+Data+%28Cessna+172S+-+Altitude+Loss+During+Stalls+and+Spins%29-Master.PDF&ID=40374572
 - Cessna 172P POH: https://txwg.cap.gov/media/cms/C172P_POH_wo_Supplements_AC5C148CF2BF0.pdf
