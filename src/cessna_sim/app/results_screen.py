@@ -9,7 +9,7 @@ import pygame
 
 from cessna_sim.app.theme import GOLD, MUTED, PANEL, TEXT, WHITE, font
 from cessna_sim.config import Config, project_root
-from cessna_sim.plots import export_run_plots, show_run_plots
+from cessna_sim.plots import export_run_plots
 from cessna_sim.records import write_run_csv
 from cessna_sim.simulation import RunLog
 
@@ -33,8 +33,7 @@ class ResultsScreen:
                 elif self._buttons()["again"].collidepoint(event.pos):
                     self.action = "again"
         if self.action == "plots":
-            show_run_plots(self.log, self.config)
-            return None
+            return "plots"
         if self.action == "export":
             self.note = f"Exported to {export_run(self.log, self.config)}"
             return None

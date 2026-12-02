@@ -298,6 +298,42 @@ def write_homework_plots(
     return output_dir
 
 
+def run_figures(log: RunLog, config: Config = DEFAULT_CONFIG) -> list:
+    """Figures 1–5 for one finished run. The caller closes them."""
+    onsets = stall_onsets(log)
+    intervals = stalled_intervals(log)
+    alpha_low = float(np.min(log.alpha_deg))
+    alpha_high = float(np.max(log.alpha_deg))
+    return [
+        figure_coefficients(config, alpha_low, alpha_high),
+        figure_lift_to_drag(config),
+        figure_equilibrium(config),
+        figure_time_history(
+            log.t,
+            log.airspeed,
+            log.gamma_deg,
+            log.altitude,
+            log.distance,
+            onsets,
+            intervals,
+        ),
+        figure_run_signals(log, onsets, intervals),
+    ]
+
+
+def figure_rgba(figure, width: int, height: int) -> tuple[bytes, int, int]:
+    """Draw one figure with the Agg canvas. No window is opened."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    figure.set_dpi(100)
+    figure.set_size_inches(width / 100.0, height / 100.0, forward=True)
+    canvas = FigureCanvasAgg(figure)
+    figure.tight_layout()
+    canvas.draw()
+    array = np.asarray(canvas.buffer_rgba())
+    return array.tobytes(), int(array.shape[1]), int(array.shape[0])
+
+
 def show_run_plots(log: RunLog, config: Config = DEFAULT_CONFIG) -> None:
     """Open figures 1–5 for the results screen. Blocks until the windows close."""
     onsets = stall_onsets(log)

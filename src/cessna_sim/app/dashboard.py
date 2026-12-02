@@ -65,7 +65,7 @@ def draw_dashboard(
     panel.blit(font.render(flag, True, flag_color), (12, 8 + (len(lines) - 1) * 18))
     note = mono(12).render("Assumption: stall model (see docs)", True, MUTED)
     panel.blit(note, (12, height - 22))
-    screen.blit(panel, (screen.get_width() - width - 16, 16))
+    screen.blit(panel, (screen.get_width() - width - 16, 76))
 
 
 def readout_lines(

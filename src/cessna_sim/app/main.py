@@ -7,6 +7,9 @@ import os
 import pygame
 
 from cessna_sim.app.flight import FlightSession
+from cessna_sim.app.plot_screen import PlotScreen
+from cessna_sim.app.record_controls import RecordControls
+from cessna_sim.app.recorder import GameRecorder
 from cessna_sim.app.results_screen import ResultsScreen
 from cessna_sim.app.setup_screen import SetupScreen
 from cessna_sim.config import DEFAULT_CONFIG, Config, format_startup_log
@@ -24,16 +27,21 @@ def run_app(config: Config = DEFAULT_CONFIG) -> int:
     setup = SetupScreen(config)
     flight: FlightSession | None = None
     results: ResultsScreen | None = None
+    plots: PlotScreen | None = None
+    recorder = GameRecorder(config.window_width_px, config.window_height_px)
+    controls = RecordControls(recorder, config.window_width_px)
     scene = "setup"
     trails: list[tuple[list[float], list[float]]] = []
     running = True
     while running:
         dt = clock.tick(60) / 1000.0
-        events = pygame.event.get()
+        events = controls.filter(pygame.event.get())
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
         keys = pygame.key.get_pressed()
+        if scene == "flight" and flight is not None:
+            flight.paused = controls.flight_paused
         if scene == "setup":
             setup.update(events)
             setup.draw(screen)
@@ -56,6 +64,8 @@ def run_app(config: Config = DEFAULT_CONFIG) -> int:
                         config,
                         trails,
                     )
+                    controls.flight_paused = False
+                    flight.paused = False
                     scene = "flight"
         elif scene == "flight" and flight is not None:
             flight.update(dt, events, keys)
@@ -67,11 +77,24 @@ def run_app(config: Config = DEFAULT_CONFIG) -> int:
                 results = ResultsScreen(flight.finished_log, message, config)
                 scene = "results"
         elif scene == "results" and results is not None:
-            if results.update(events) == "again":
+            action = results.update(events)
+            if action == "again":
                 scene = "setup"
+            elif action == "plots":
+                plots = PlotScreen(results.log, config)
+                scene = "plots"
             else:
                 results.draw(screen)
+        elif scene == "plots" and plots is not None:
+            if plots.update(events) == "back":
+                scene = "results"
+            else:
+                plots.draw(screen)
+        controls.draw(screen)
+        recorder.push_frame(screen, dt, controls.flight_paused)
         pygame.display.flip()
+    if recorder.recording:
+        recorder.stop()
     if flight is not None:
         flight.audio.stop()
     if pygame.mixer.get_init() is not None:
