@@ -53,6 +53,8 @@ After a few seconds of level flight the engine stops. Up and down arrows change 
 
 **Record** starts a video of this window only. The desktop behind it is not included. The file is `outputs/recordings/recording_YYYYMMDD_HHMMSS.mp4`, with the game audio and the default microphone on one track. Press **Record** again to stop and save. Closing the window also saves it. **Pause** freezes the flight clock, the propeller, the scenery, and the aircraft sounds (engine, beep, and wind). The recording and microphone keep going so you can talk over the held picture. Resume continues the flight. Pause does nothing to the recording on the results and plot pages.
 
+**Menu**, or Escape, leaves the flight and returns to the setup screen. This works while paused. The unfinished run is discarded. A recording that is already going keeps recording through the menu; press **Record** again to stop and save, or close the window.
+
 ## Outputs
 
 **Show plots** pages through the five figures inside this window, so a recording in progress keeps them in the same frame. **Export** writes 300 dpi PNGs plus `run.csv` and `events.csv` into `outputs/run_YYYYMMDD_HHMMSS/`. Stall onsets are marked on the time histories. The loudspeaker or headphone output has to be unmuted for the game audio to be captured.

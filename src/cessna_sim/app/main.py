@@ -35,11 +35,16 @@ def run_app(config: Config = DEFAULT_CONFIG) -> int:
     running = True
     while running:
         dt = clock.tick(60) / 1000.0
-        events = controls.filter(pygame.event.get())
+        in_flight = scene == "flight" and flight is not None
+        events = controls.filter(pygame.event.get(), in_flight=in_flight)
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
         keys = pygame.key.get_pressed()
+        if in_flight and controls.menu_requested and flight is not None:
+            _return_to_setup(flight, controls)
+            flight = None
+            scene = "setup"
         if scene == "flight" and flight is not None:
             flight.paused = controls.flight_paused
         if scene == "setup":
@@ -90,7 +95,7 @@ def run_app(config: Config = DEFAULT_CONFIG) -> int:
                 scene = "results"
             else:
                 plots.draw(screen)
-        controls.draw(screen)
+        controls.draw(screen, in_flight=scene == "flight" and flight is not None)
         recorder.push_frame(screen, dt, controls.flight_paused)
         pygame.display.flip()
     if recorder.recording:
@@ -101,6 +106,13 @@ def run_app(config: Config = DEFAULT_CONFIG) -> int:
         pygame.mixer.quit()
     pygame.quit()
     return 0
+
+
+def _return_to_setup(flight: FlightSession, controls: RecordControls) -> None:
+    """Drop the glide and its sounds. Leave any recording running."""
+    flight.audio.stop()
+    flight.audio.release()
+    controls.flight_paused = False
 
 
 def _config_with_alpha(config: Config, alpha_deg: float) -> Config:
