@@ -94,6 +94,12 @@ https://youtube.com/playlist?list=PLC_15c6Jqkffk3kzR83NeFxckuQ8BlfPU&si=TSSnv2SU
 
 The side view is "2004 Cessna 172S" by Er-Jin Jang, Wikimedia Commons, CC BY-SA 4.0. The drawn propeller is masked. The propeller in the view is procedural. Details are in `assets/ATTRIBUTION.md`. Code is MIT; the drawing is not.
 
+## Scientific Background and Academic Contribution
+
+This simulator is an implementation and graphical extension of a homework exercise from the **Advanced Flight Dynamics** course at the **University of Tehran**, taught by **Dr. M. A. Amiri Atashgah** ([@atashgah](https://github.com/atashgah)). The problem definition, aerodynamic model, equations of motion and theoretical framework come from the course materials and the instructor's teaching.
+
+Software design, implementation, visualization and documentation: Sahand Ranjbaripour.
+
 ## Author
 
-Sahand — MSc Aerospace Engineering (Flight Dynamics & Control), University of Tehran.
+Sahand Ranjbaripour ([@sahandrb](https://github.com/sahandrb)) — MSc student in Aerospace Engineering (Flight Dynamics & Control), University of Tehran, under the course instruction of Dr. M. A. Amiri Atashgah.
