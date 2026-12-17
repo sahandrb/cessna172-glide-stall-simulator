@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://youtu.be/S5Xd15KhfmY"><img src="https://img.shields.io/badge/%E2%96%B6%20Featured%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Featured on YouTube" height="28"></a>
+  <a href="https://github.com/sahandrb/cessna172-glide-stall-simulator/actions/workflows/tests.yml"><img src="https://github.com/sahandrb/cessna172-glide-stall-simulator/actions/workflows/tests.yml/badge.svg" alt="Tests" height="28"></a>
 </p>
 
 <p align="center">
