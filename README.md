@@ -1,5 +1,19 @@
 # Cessna 172 Glide & Stall Simulator
 
+<p align="center">
+  <a href="https://youtu.be/S5Xd15KhfmY"><img src="https://img.shields.io/badge/%E2%96%B6%20Featured%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Featured on YouTube" height="28"></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/S5Xd15KhfmY"><img src="docs/images/youtube_lecture_thumbnail.jpg" alt="Engine out! How far can a Cessna glide? Lecture by Dr. M. A. Amiri Atashgah" width="720"></a>
+</p>
+
+<p align="center">
+  <b>Featured in a university lecture.</b><br>
+  Dr. M. A. Amiri Atashgah (University of Tehran) used this simulator to teach stall and engine-out gliding of the Cessna 172<br>
+  on his <a href="https://www.youtube.com/@Education.Science.Technology">YouTube channel</a>. &nbsp;<a href="https://youtu.be/S5Xd15KhfmY"><b>&#9654; Watch the lecture</b></a>
+</p>
+
 A 2D side-view engineering test of a Cessna 172 after the engine fails. The only control is angle of attack. This is not a game: there is no score, landing, or crash.
 
 ![Glide test, normal flight](docs/images/glide.gif)
@@ -97,6 +111,8 @@ The side view is "2004 Cessna 172S" by Er-Jin Jang, Wikimedia Commons, CC BY-SA 
 ## Scientific Background and Academic Contribution
 
 This simulator is an implementation and graphical extension of a homework exercise from the **Advanced Flight Dynamics** course at the **University of Tehran**, taught by **Dr. M. A. Amiri Atashgah** ([@atashgah](https://github.com/atashgah)). The problem definition, aerodynamic model, equations of motion and theoretical framework come from the course materials and the instructor's teaching.
+
+Dr. M. A. Amiri Atashgah also used this simulator to teach stall and engine-out gliding in a lecture on his [YouTube channel](https://www.youtube.com/@Education.Science.Technology): [watch the lecture](https://youtu.be/S5Xd15KhfmY).
 
 Software design, implementation, visualization and documentation: Sahand Ranjbaripour.
 

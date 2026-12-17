@@ -6,7 +6,7 @@ Run the checks with
 pytest
 ```
 
-The tests implement section 11.2 of `PROJECT_SPEC.txt`. Numbers below are what those tests compare. They are not copied into the aerodynamics module as magic results. The module evaluates the same formulas.
+The tests implement the validation cases of the project specification. Numbers below are what those tests compare. They are not copied into the aerodynamics module as magic results. The module evaluates the same formulas.
 
 ## Best lift-to-drag ratio
 
